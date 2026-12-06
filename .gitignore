@@ -1,0 +1,59 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*serviceAccount*.json
+secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Data ---
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# --- Vagrant / Ansible ---
+.vagrant/
+*.retry
+infra/ansible/.vault_pass
+
+# --- Android ---
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+
+# --- Archives and local artifacts ---
+v1-archive/
+*.tar.gz
+*.zip
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
