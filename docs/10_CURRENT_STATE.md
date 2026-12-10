@@ -1,29 +1,30 @@
 # 10 — CURRENT STATE
 
 **Дата:** 2026-12-06
-**Фаза:** 0 (основа репозитория), в работе.
+**Фаза:** 1 (воспроизводимый стенд), шаг 1.
 
 ## Решено
 - Проект начинается заново как продукт, ядро на FastAPI, изменения идут на GitHub по мере готовности.
-- Решения D1-D8 (см. 06): PostgreSQL (после SQLite), Vagrant+Ansible, свой детектор + Suricata, REST+polling, nftables, MIT, `obscure-server`, старые VM удалить.
+- Решения D1-D8 (см. 06): PostgreSQL (после SQLite), Vagrant+Ansible, свой детектор + Suricata, REST+polling, nftables, MIT, `obscure-server`.
+- N1: VirtualBox как провайдер (по умолчанию).
+- Ansible запускается внутри гостей (`ansible_local`), потому что хост на Windows.
 
 ## Сделано
-- Набор файлов 00-10.
-- Конфиги и скрипты v1 выгружены в архив `v1-archive` (вне репозитория), старые VM удалены.
-- Подготовлен стартовый каркас репозитория: README, LICENSE, .gitignore, .env.example, pre-commit, CI, Makefile, шаблон PR, скрипт для Milestones и Issues.
+- Фаза 0 завершена: репозиторий на GitHub, CI, pre-commit, Milestones и Issues.
+- Конфиги v1 в архиве `v1-archive` вне репозитория, старые VM удалены.
+- Подготовлен шаг 1 Фазы 1: `infra/vagrant/Vagrantfile`, `infra/ansible/` с ролью `base`, Makefile-цели.
 
 ## Не сделано
-- Репозиторий `obscure-server` на GitHub не создан, первый коммит не сделан.
-- `pre-commit autoupdate` не выполнен.
-- Milestones и Issues не созданы.
-- Открытые вопросы N1-N7 из 06 не решены (срочные: N6 и N7).
+- Шаг 1 не проверен на машине: нужен `vagrant up` и проверка сетей.
+- Роли firewall (nftables), fail2ban, hardening, ssh.
+- Открытые вопросы N2-N7 из 06.
 
 ## Известные неизвестные
-- Версия Android Studio и окружения на текущем ПК.
+- Реальные имена интерфейсов в гостях (ожидается enp0s8 / enp0s9, проверяется командой `ip -br a`).
+- Хватает ли оперативной памяти хоста на 3-4 VM по 1 ГБ.
 
 ## Следующие шаги
-1. Заменить имя в LICENSE (N7), решить N6.
-2. Установить git, gh CLI, Python и pre-commit.
-3. Первый коммит, `pre-commit autoupdate`, создание репозитория и пуш.
-4. Запустить `scripts/bootstrap-github.ps1` (Milestones и Issues).
-5. Начать Фазу 1: Vagrantfile и роли Ansible (решить N1).
+1. Установить Vagrant и VirtualBox, выполнить проверки шага 1 (см. `infra/README.md`).
+2. Исправить `host_vars`, если имена интерфейсов отличаются.
+3. PR `feat/lab-vagrant-base`, merge в main.
+4. Шаг 2: роль firewall на nftables.

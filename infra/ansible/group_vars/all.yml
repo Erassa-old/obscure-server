@@ -1,0 +1,11 @@
+---
+base_packages:
+  - curl
+  - vim
+  - jq
+  - htop
+  - net-tools
+  - tcpdump
+
+extra_packages: []
+hosts_entries: []

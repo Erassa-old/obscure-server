@@ -3,16 +3,16 @@
 Статусы: [ ] не начато, [~] в работе, [x] готово.
 
 ## Фаза 0. Основа репозитория
-- [ ] Репозиторий `obscure-server` на GitHub, структура каталогов, LICENSE (MIT)
-- [ ] README (описание, схема, статус)
-- [ ] .gitignore, .env.example, pre-commit (gitleaks, ruff)
+- [x] Репозиторий `obscure-server` на GitHub, структура каталогов, LICENSE (MIT)
+- [x] README (описание, схема, статус)
+- [x] .gitignore, .env.example, pre-commit (gitleaks, ruff)
 - [x] Файлы 00-10 в `docs/`
-- [ ] Issues и Milestones по фазам
+- [x] Issues и Milestones по фазам
 **Готово, когда:** чистый клон проходит pre-commit, секретов в истории нет.
 
 ## Фаза 1. Воспроизводимый стенд
-- [ ] Vagrant: 3 хоста, 2 сети
-- [ ] Ansible-роли: base, firewall (nftables), fail2ban, hardening, ssh
+- [~] Vagrant: 3 хоста, 2 сети (+ attacker), шаг 1 подготовлен
+- [~] Ansible-роли: base (шаг 1), firewall (nftables), fail2ban, hardening, ssh
 - [ ] `make up` / `make down` / `make reset`
 **Готово, когда:** стенд поднимается одной командой с нуля.
 
@@ -51,5 +51,6 @@
 
 ## CHANGELOG
 - 2026-12-06: решено начать проект заново, ядро на FastAPI, создан набор файлов 00-10.
+- 2026-12-06: Фаза 0 завершена, начата Фаза 1 (шаг 1: Vagrantfile и роль base).
 - 2026-12-06: конфиги v1 выгружены в архив, старые VM удалены, подготовлен стартовый каркас репозитория.
 - 2026-12-06: приняты решения D1-D8 (PostgreSQL, Vagrant+Ansible, Suricata, polling, nftables, MIT, obscure-server, удаление старых VM).

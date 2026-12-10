@@ -15,8 +15,9 @@ obscure-server/
 │  └─ tests/
 ├─ android/                   план
 ├─ infra/                     план
-│  ├─ vagrant/
-│  └─ ansible/roles/{base,firewall,fail2ban,hardening,ssh,honeypot}/
+│  ├─ vagrant/Vagrantfile    есть
+│  └─ ansible/               playbook.yml, group_vars, host_vars, roles/base: есть;
+│                            roles/{firewall,fail2ban,hardening,ssh,honeypot}: план
 ├─ attacks/                   план
 │  ├─ port_scan.sh
 │  ├─ ssh_bruteforce.sh
