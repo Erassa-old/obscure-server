@@ -11,13 +11,14 @@ obscure-server/
 │  ├─ pyproject.toml
 │  └─ Dockerfile
 ├─ agent/                     план
+│  ├─ firewall/security_monitor.nft   есть (схема таблицы агента)
 │  ├─ agent/{detectors,honeypot,executor}/
 │  └─ tests/
 ├─ android/                   план
 ├─ infra/                     план
 │  ├─ vagrant/Vagrantfile    есть
-│  └─ ansible/               playbook.yml, group_vars, host_vars, roles/base: есть;
-│                            roles/{firewall,fail2ban,hardening,ssh,honeypot}: план
+│  └─ ansible/               playbook.yml, group_vars, host_vars, roles/base, roles/firewall: есть;
+│                            roles/{fail2ban,hardening,ssh,honeypot}: план
 ├─ attacks/                   план
 │  ├─ port_scan.sh
 │  ├─ ssh_bruteforce.sh

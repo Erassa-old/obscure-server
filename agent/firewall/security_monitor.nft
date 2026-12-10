@@ -1,0 +1,39 @@
+#!/usr/sbin/nft -f
+# Schema of the table owned by the agent's Firewall Manager (see docs/04).
+# The agent creates it if missing. It is NOT managed by Ansible.
+# Manual lab use:  sudo nft -f /vagrant/agent/firewall/security_monitor.nft
+# Do not load this file twice: rules would be appended again. Delete first:
+#                  sudo nft delete table inet security_monitor
+
+table inet security_monitor {
+    # Addresses that this table never blocks (CIDR allowed).
+    set allow_ipv4 {
+        type ipv4_addr
+        flags interval
+    }
+    set allow_ipv6 {
+        type ipv6_addr
+        flags interval
+    }
+
+    # Dynamic blocks; entries expire on their own.
+    set blocked_ipv4 {
+        type ipv4_addr
+        flags timeout
+    }
+    set blocked_ipv6 {
+        type ipv6_addr
+        flags timeout
+    }
+
+    chain input {
+        # Runs before table inet filter (priority 0).
+        type filter hook input priority -10; policy accept;
+
+        ip saddr @allow_ipv4 accept
+        ip6 saddr @allow_ipv6 accept
+
+        ip saddr @blocked_ipv4 counter drop
+        ip6 saddr @blocked_ipv6 counter drop
+    }
+}

@@ -4,3 +4,5 @@
   become: true
   roles:
     - base
+    - role: firewall
+      when: fw_enabled | default(true)

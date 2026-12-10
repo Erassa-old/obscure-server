@@ -1,6 +1,8 @@
 ---
-client_iface: enp0s8
-mgmt_iface: enp0s9
+client_iface: eth1
+mgmt_iface: eth2
 hosts_entries:
   - { ip: 192.168.200.1, name: core }
   - { ip: 192.168.100.10, name: server1 }
+fw_rules_tcp:
+  - { iface: "{{ mgmt_iface }}", port: 22, src: 192.168.200.0/24 }

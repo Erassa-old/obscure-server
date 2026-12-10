@@ -1,30 +1,29 @@
 # 10 — CURRENT STATE
 
-**Дата:** 2026-12-06
-**Фаза:** 1 (воспроизводимый стенд), шаг 1.
+**Дата:** 2026-12-10
+**Фаза:** 1 (воспроизводимый стенд), шаг 2: firewall.
 
 ## Решено
-- Проект начинается заново как продукт, ядро на FastAPI, изменения идут на GitHub по мере готовности.
-- Решения D1-D8 (см. 06): PostgreSQL (после SQLite), Vagrant+Ansible, свой детектор + Suricata, REST+polling, nftables, MIT, `obscure-server`.
-- N1: VirtualBox как провайдер (по умолчанию).
+- Имена интерфейсов в гостях: `eth0` (NAT), `eth1`, `eth2` (образ bento использует классические имена, не `enp0sN`). Выяснено на практике: правила с `enp0s3` отрезали Vagrant SSH. Роль firewall теперь проверяет наличие интерфейсов до применения правил.
+- Проект начат заново как продукт, ядро на FastAPI, изменения идут на GitHub через PR.
+- Решения D1-D8 и N1 (VirtualBox), N4 (см. 06).
+- Firewall: nftables. Системные правила (`inet filter`) ведёт Ansible, агент управляет только таблицей `inet security_monitor` (наборы `blocked_ipv4`, `blocked_ipv6`, плюс allowlist) через Firewall Manager.
 - Ansible запускается внутри гостей (`ansible_local`), потому что хост на Windows.
 
 ## Сделано
-- Фаза 0 завершена: репозиторий на GitHub, CI, pre-commit, Milestones и Issues.
-- Конфиги v1 в архиве `v1-archive` вне репозитория, старые VM удалены.
-- Подготовлен шаг 1 Фазы 1: `infra/vagrant/Vagrantfile`, `infra/ansible/` с ролью `base`, Makefile-цели.
+- Фаза 0 завершена.
+- Шаг 1 Фазы 1 проверен: 4 VM (core, server1, server2, attacker), две сети, роль `base`.
+- Подготовлен шаг 2: роль `firewall` (таблица `inet filter`) и схема таблицы агента `agent/firewall/security_monitor.nft`.
 
 ## Не сделано
-- Шаг 1 не проверен на машине: нужен `vagrant up` и проверка сетей.
-- Роли firewall (nftables), fail2ban, hardening, ssh.
-- Открытые вопросы N2-N7 из 06.
+- Шаг 2 не проверен на стенде: `vagrant provision` и ручные проверки блокировок.
+- Роли fail2ban, hardening, ssh.
+- Открытые вопросы N2, N3, N5-N9 из 06.
 
 ## Известные неизвестные
-- Реальные имена интерфейсов в гостях (ожидается enp0s8 / enp0s9, проверяется командой `ip -br a`).
-- Хватает ли оперативной памяти хоста на 3-4 VM по 1 ГБ.
+- Нет.
 
 ## Следующие шаги
-1. Установить Vagrant и VirtualBox, выполнить проверки шага 1 (см. `infra/README.md`).
-2. Исправить `host_vars`, если имена интерфейсов отличаются.
-3. PR `feat/lab-vagrant-base`, merge в main.
-4. Шаг 2: роль firewall на nftables.
+1. Применить шаг 2, выполнить проверки из `infra/README.md`.
+2. PR `feat/lab-firewall-nftables`, merge в main.
+3. Шаг 3: роль hardening (sysctl, limits, unattended-upgrades).

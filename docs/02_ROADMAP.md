@@ -11,8 +11,9 @@
 **Готово, когда:** чистый клон проходит pre-commit, секретов в истории нет.
 
 ## Фаза 1. Воспроизводимый стенд
-- [~] Vagrant: 3 хоста, 2 сети (+ attacker), шаг 1 подготовлен
-- [~] Ansible-роли: base (шаг 1), firewall (nftables), fail2ban, hardening, ssh
+- [x] Vagrant: 3 хоста, 2 сети (+ attacker), проверено
+- [x] Ansible-роль base (шаг 1)
+- [~] Ansible-роль firewall (nftables, таблица `inet filter`; шаг 2), fail2ban, hardening, ssh
 - [ ] `make up` / `make down` / `make reset`
 **Готово, когда:** стенд поднимается одной командой с нуля.
 
@@ -26,6 +27,7 @@
 
 ## Фаза 3. Агент и обнаружение
 - [ ] Каркас агента, регистрация, heartbeat
+- [ ] Firewall Manager в агенте (таблица `inet security_monitor`, наборы blocked/allow)
 - [ ] Детектор сканирования портов
 - [ ] Детектор брутфорса (SSH/FTP/web)
 - [ ] Honeypot (SSH, HTTP)
@@ -51,6 +53,7 @@
 
 ## CHANGELOG
 - 2026-12-06: решено начать проект заново, ядро на FastAPI, создан набор файлов 00-10.
+- 2026-12-10: решение по Firewall Management (N4): отдельная таблица `inet security_monitor`, наборы blocked_ipv4/blocked_ipv6, Firewall Manager в агенте. Начат шаг 2 Фазы 1 (роль firewall).
 - 2026-12-06: Фаза 0 завершена, начата Фаза 1 (шаг 1: Vagrantfile и роль base).
 - 2026-12-06: конфиги v1 выгружены в архив, старые VM удалены, подготовлен стартовый каркас репозитория.
 - 2026-12-06: приняты решения D1-D8 (PostgreSQL, Vagrant+Ansible, Suricata, polling, nftables, MIT, obscure-server, удаление старых VM).
