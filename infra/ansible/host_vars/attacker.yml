@@ -1,5 +1,6 @@
 ---
-client_iface: enp0s8
+client_iface: eth1
+fw_enabled: false          # the attacker host runs without a firewall
 extra_packages:
   - nmap
   - hydra

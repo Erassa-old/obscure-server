@@ -8,10 +8,16 @@
 
 ## Agent (`agent/`)
 - **Назначение:** живёт на защищаемом хосте, детектирует и исполняет разрешённые действия.
-- **Модули:** detector (scan, bruteforce), honeypot, executor (whitelist команд), heartbeat.
+- **Модули:** detector (scan, bruteforce), honeypot, firewall manager, executor (whitelist команд), heartbeat.
 - **Связь с ядром:** только исходящая, REST API + polling; ядро не ходит на хосты по SSH.
 - **Отвечает за:** отправку подписанных событий, исполнение действий через firewall (nftables) и управление интерфейсами.
 - **НЕ отвечает за:** принятие решений о реагировании.
+
+### Firewall Manager (модуль агента)
+- Работает только с таблицей `inet security_monitor` через nftables. Системные правила (`inet filter`) не трогает: ими владеет Ansible.
+- Блокировки: наборы `blocked_ipv4`, `blocked_ipv6` (с timeout). Исключения: наборы `allow_ipv4`, `allow_ipv6`.
+- При старте создаёт таблицу, если её нет. Отказывается добавлять в блокировку адреса из allowlist.
+- Схема таблицы: `agent/firewall/security_monitor.nft`, подробности в `04_ARCHITECTURE_AND_FLOWS.md`.
 
 ## Honeypot
 - SSH и HTTP ловушки, сначала свои реализации; Cowrie рассматривается позже.

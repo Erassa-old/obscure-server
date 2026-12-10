@@ -9,3 +9,9 @@ base_packages:
 
 extra_packages: []
 hosts_entries: []
+
+# --- firewall role ---
+nat_iface: eth0             # VirtualBox NAT adapter, used by Vagrant SSH
+fw_allow_nat_ssh: true     # lab only
+fw_icmp_rate: "5/second"
+fw_rules_tcp: []           # items: { iface, port, src (optional) }

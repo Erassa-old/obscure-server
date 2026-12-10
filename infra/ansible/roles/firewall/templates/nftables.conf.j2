@@ -1,0 +1,44 @@
+#!/usr/sbin/nft -f
+# Managed by Ansible (role: firewall). Do not edit by hand.
+# This file owns ONLY table inet filter.
+# Table inet security_monitor belongs to the agent's Firewall Manager and is not touched here.
+# Apply with `systemctl reload nftables`. A restart would flush the agent's table.
+
+table inet filter
+delete table inet filter
+
+table inet filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        iif lo accept
+        ct state invalid drop
+        ct state established,related accept
+
+        # ICMP (rate limited) and ICMPv6 (needed for neighbor discovery)
+        ip protocol icmp icmp type { echo-request, destination-unreachable, time-exceeded } limit rate {{ fw_icmp_rate }} accept
+        meta l4proto ipv6-icmp accept
+{% if fw_allow_nat_ssh %}
+
+        # Lab only: Vagrant SSH arrives on the NAT interface
+        iifname "{{ nat_iface }}" tcp dport 22 accept
+{% endif %}
+{% if fw_rules_tcp | length > 0 %}
+
+        # Allowed services for this host
+{% for r in fw_rules_tcp %}
+        iifname "{{ r.iface }}" {% if r.src is defined %}ip saddr {{ r.src }} {% endif %}tcp dport {{ r.port }} accept
+{% endfor %}
+{% endif %}
+
+        limit rate 5/minute log prefix "nft-input-drop: "
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority filter; policy accept;
+    }
+}

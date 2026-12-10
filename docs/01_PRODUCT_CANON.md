@@ -38,7 +38,7 @@
 | Стенд | Ubuntu 24.04 VM, Vagrant + Ansible |
 | База данных | SQLite на старте, затем PostgreSQL |
 | Детекция | Собственный детектор + Suricata как дополнительный источник |
-| Firewall | nftables |
+| Firewall | nftables. Системные правила (`inet filter`) ведёт Ansible. Агент управляет только своей таблицей `inet security_monitor` (наборы `blocked_ipv4`, `blocked_ipv6`) через модуль Firewall Manager |
 | Репозиторий | Монорепозиторий `obscure-server` на GitHub, лицензия MIT, Conventional Commits |
 
 Нерешённое вынесено в `06_OPEN_ISSUES.md`.

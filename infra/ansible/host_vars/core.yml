@@ -1,7 +1,10 @@
 ---
-# Interface names are assigned by VirtualBox: enp0s3 is NAT (Vagrant SSH),
+# The bento box uses classic names: eth0 is NAT (Vagrant SSH),
 # then one interface per private_network in Vagrantfile order.
-mgmt_iface: enp0s8
+mgmt_iface: eth1
 hosts_entries:
   - { ip: 192.168.200.10, name: server1 }
   - { ip: 192.168.200.20, name: server2 }
+fw_rules_tcp:
+  - { iface: "{{ mgmt_iface }}", port: 22, src: 192.168.200.0/24 }
+  - { iface: "{{ mgmt_iface }}", port: 8000, src: 192.168.200.0/24 }
