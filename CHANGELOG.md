@@ -7,3 +7,4 @@ Format based on Keep a Changelog, versioning follows SemVer.
 
 ### Added
 - Initial repository structure, project docs, pre-commit and CI configuration.
+- Vagrant lab skeleton (core, server1, server2, attacker; client-net and mgmt-net) and Ansible `base` role.

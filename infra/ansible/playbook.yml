@@ -1,0 +1,6 @@
+---
+- name: Configure lab host
+  hosts: all
+  become: true
+  roles:
+    - base

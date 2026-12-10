@@ -1,0 +1,62 @@
+# -*- mode: ruby -*-
+# Lab topology (see docs/04_ARCHITECTURE_AND_FLOWS.md)
+#   client-net 192.168.100.0/24 : server1 .10, server2 .20, attacker .100
+#   mgmt-net   192.168.200.0/24 : core .1, server1 .10, server2 .20
+# The attacker has no interface in mgmt-net, so it has no route to the core.
+
+BOX = "bento/ubuntu-24.04"
+
+HOSTS = {
+  "core" => {
+    memory: 1024, cpus: 1,
+    nets: [["mgmt-net", "192.168.200.1"]],
+  },
+  "server1" => {
+    memory: 1024, cpus: 1,
+    nets: [["client-net", "192.168.100.10"], ["mgmt-net", "192.168.200.10"]],
+  },
+  "server2" => {
+    memory: 1024, cpus: 1,
+    nets: [["client-net", "192.168.100.20"], ["mgmt-net", "192.168.200.20"]],
+  },
+  "attacker" => {
+    memory: 1024, cpus: 1,
+    nets: [["client-net", "192.168.100.100"]],
+    autostart: false,
+  },
+}
+
+Vagrant.configure("2") do |config|
+  config.vm.box = BOX
+  config.vm.box_check_update = false
+  config.vm.synced_folder "../..", "/vagrant"
+
+  HOSTS.each do |name, cfg|
+    config.vm.define name, autostart: cfg.fetch(:autostart, true) do |node|
+      node.vm.hostname = name
+
+      cfg[:nets].each do |net, ip|
+        node.vm.network "private_network", ip: ip, virtualbox__intnet: net
+      end
+
+      node.vm.provider "virtualbox" do |vb|
+        vb.name = "obscure-#{name}"
+        vb.memory = cfg[:memory]
+        vb.cpus = cfg[:cpus]
+      end
+
+      # Ansible runs inside the guest because the host may be Windows.
+      node.vm.provision "shell", inline: <<-SHELL
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -qq
+        apt-get install -y -qq ansible
+      SHELL
+
+      node.vm.provision "ansible_local" do |ansible|
+        ansible.install = false
+        ansible.provisioning_path = "/vagrant"
+        ansible.playbook = "infra/ansible/playbook.yml"
+      end
+    end
+  end
+end

@@ -1,0 +1,23 @@
+---
+- name: Install base and host-specific packages
+  ansible.builtin.apt:
+    name: "{{ base_packages + extra_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Add lab host names to /etc/hosts
+  ansible.builtin.blockinfile:
+    path: /etc/hosts
+    marker: "# {mark} obscure-server lab"
+    block: |
+      {% for h in hosts_entries %}
+      {{ h.ip }} {{ h.name }}
+      {% endfor %}
+  when: hosts_entries | length > 0
+
+- name: Ensure time synchronization is running
+  ansible.builtin.systemd:
+    name: systemd-timesyncd
+    enabled: true
+    state: started

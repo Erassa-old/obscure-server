@@ -1,0 +1,7 @@
+---
+# Interface names are assigned by VirtualBox: enp0s3 is NAT (Vagrant SSH),
+# then one interface per private_network in Vagrantfile order.
+mgmt_iface: enp0s8
+hosts_entries:
+  - { ip: 192.168.200.10, name: server1 }
+  - { ip: 192.168.200.20, name: server2 }

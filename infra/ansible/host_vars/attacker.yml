@@ -1,0 +1,9 @@
+---
+client_iface: enp0s8
+extra_packages:
+  - nmap
+  - hydra
+  - netcat-openbsd
+hosts_entries:
+  - { ip: 192.168.100.10, name: server1 }
+  - { ip: 192.168.100.20, name: server2 }
